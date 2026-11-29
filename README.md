@@ -16,23 +16,27 @@ The AMASE simulation models 5-DOF (coordinated turning) flight dynamics with sel
 
 ## Requirements
 
-*OpenAMASE* is a Java program that will run on any system with an appropriate version of Java installed.
+*OpenAMASE* is a Java program that will run on any system with Java 21 or higher installed.
 
-To build or modify *OpenAMASE*, the Java JDK 1.11 or higher is required. All external libraries that *OpenAMASE*
-requires are included in the `lib` folder. For convenience, Netbeans project files are included to allow
-developers a quick way to change and re-build *OpenAMASE*.
+To build or modify *OpenAMASE*, JDK 21+ and Apache Maven 3.8+ are required. All external libraries that *OpenAMASE*
+requires are bundled in `lib/maven-repo`.
 
 ## Building OpenAMASE
 
-run `ant jar` in `OpenAMASE\OpenAMASE`.
+Run `mvn clean package` in the repository root. This builds the standalone executable fat JAR at `target/OpenAMASE.jar`.
 
 ## Running *OpenAMASE*
 
 *OpenAMASE* has multiple options and configurations. For details, see `AMASE Tutorial.pptx` and `AmaseQuickstart.pdf`. In-depth
 documentation is provided in the `docs` directory.
 
-To run *OpenAMASE* without building from source, the entire source must still be downloaded (due to dependancies on multiple
-libraries). The release version of `OpenAMASE.jar` should then be placed in the `dist` directory.
+From the repository root, run:
+
+```
+java -splash:./data/amase_splash.png -jar ./target/OpenAMASE.jar --config config/amase
+```
+
+Or use any of the launcher scripts in `run/win` or `run/linux`.
 
 ## 3rd Party Licenses
 AMASE uses several 3rd party libraries distributed under open source licenses. The binary libraries are included in the `lib` folder. The original source, data, and applicable license files can be found in the subfolders of `lib`.
